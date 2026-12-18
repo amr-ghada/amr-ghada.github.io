@@ -11,7 +11,7 @@ document.documentElement.style.setProperty('--grain','url('+texture.toDataURL()+
 function garden(c){
  const g=c.getContext('2d')
  g.scale(3,3)
- const red=c.closest('#cover');g.strokeStyle=red?'#ffdc95':'#88613499';g.lineWidth=.52;g.fillStyle=red?'#190004':'#fbf7ee'
+ const red=c.closest('#cover, #date');g.strokeStyle=red?'#ffdc95':'#88613499';g.lineWidth=.52;g.fillStyle=red?'#190004':'#fbf7ee'
  function line(s,fill=false){let path=new Path2D(s);if(fill)g.fill(path);g.stroke(path)}
  function leaf(x,y,a,l){
  g.save();g.translate(x,y);g.rotate(a);g.scale(l/40,l/40)

@@ -73,10 +73,24 @@
 </div></div></div>
 <a href="#date" aria-label="تفاصيل الفرح">↓</a>
 </section>
-<section id="date">
-<svg viewBox="0 0 100 90"><use href="#hearts"/></svg>
-<h2>باقي على فرحتنا</h2>
-<div id="count" dir="ltr"></div>
+<section id="date" aria-labelledby="forever">
+<canvas class="flora" width="1200" height="780" aria-hidden="true"></canvas>
+<canvas class="flora" width="1200" height="780" aria-hidden="true"></canvas>
+<svg class="rings" viewBox="0 0 100 90" aria-hidden="true"><use href="#hearts"/></svg>
+<h2 id="forever" lang="en" dir="ltr">Counting down to our <span>Forever</span></h2>
+<svg class="filigree" viewBox="0 0 300 28" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width=".9">
+<path id="scrollwork" d="M0 14H100C135 14 123 -5 111 6S133 27 145 14C130 24 118 10 132 10Q138 10 145 14"/>
+<use href="#scrollwork" transform="translate(300 0) scale(-1 1)"/>
+</g>
+<path fill="currentColor" d="M150 5Q151 13 157 14Q151 15 150 23Q149 15 143 14Q149 13 150 5"/>
+</svg>
+<div id="count" dir="ltr" role="timer" aria-label="الوقت المتبقي للفرح">
+<div><b>00</b>يوم</div>
+<div><b>00</b>ساعة</div>
+<div><b>00</b>دقيقة</div>
+<div><b>00</b>ثانية</div>
+</div>
 </section>
 <section class="place">
 <div class="orn">✦</div>

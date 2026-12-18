@@ -1,9 +1,15 @@
 const select=s=>document.querySelector(s)
 const cover=select('#cover'),main=select('main'),play=select('#play')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const weddingTime=Date.parse('2027-01-10T19:00:00+02:00')
+const fields=document.querySelectorAll('#count b')
 function countdown(){
- const t=Math.max(0,Math.floor((Date.parse('2027-01-10T19:00:00+02:00')-Date.now())/1000))
- select('#count').innerHTML=[86400,3600,60,1].map((unit,i)=>'<div><b>'+String(Math.floor(t/unit)%[Infinity,24,60,60][i]).padStart(2,'0')+'</b>'+['يوم','ساعة','دقيقة','ثانية'][i]+'</div>').join('')
+ const t=Math.max(0,Math.floor((weddingTime-Date.now())/1000))
+ const values=[Math.floor(t/86400),Math.floor(t/3600)%24,Math.floor(t/60)%60,t%60]
+ fields.forEach((field,i)=>{
+  const digits=String(values[i]).padStart(2,'0')
+  if(field.textContent!==digits)field.textContent=digits
+ })
 }
 countdown();setInterval(countdown,1000)
 let frame,last,pos

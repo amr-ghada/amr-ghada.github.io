@@ -1,3 +1,4 @@
+@font-face{font-family:pinyon;src:url(fonts/PinyonScript-Regular.ttf);font-display:swap}
 @font-face{font-family:cinzel;src:url(fonts/Cinzel.ttf);font-weight:400 900;font-display:swap}
 @font-face{font-family:messiri;src:url(fonts/ElMessiri.ttf);font-weight:400 700;font-display:swap}
 @font-face{font-family:amiri;src:url(fonts/Amiri-Regular.ttf)}
@@ -56,12 +57,37 @@ section{position:relative;min-height:85svh;display:flex;align-items:center;justi
 .welcome{min-height:100svh;padding-top:31cqw}
 .welcome a{position:absolute;bottom:3%;font:9cqw Georgia;color:var(--gold)}
 p{margin:0}
-#date{min-height:60svh;background:radial-gradient(ellipse,#880719,#50000d);color:white}
-#date h2{color:inherit}
-#date svg{color:#e4c589}
 h2{font:700 8cqw/1.6 messiri,serif}
-#count{display:flex;width:100%;justify-content:space-evenly}
-#count b{display:block;font:500 9.7cqw/1.25 cinzel;margin-bottom:2cqw}
+#date{
+ --champagne:#edcb87;
+ min-height:max(66svh,118cqw);gap:0;padding:19cqw 6cqw 23cqw;
+ background:radial-gradient(ellipse at 50% 42%,#991427,#760418 54%,#46000d);
+ color:#fff8eb;isolation:isolate;overflow:hidden;
+}
+#date:before{
+ content:'';position:absolute;inset:3.3cqw;border:1px solid #eab96980;
+ outline:1px solid #edcb873b;outline-offset:1cqw;pointer-events:none;
+}
+#date .flora{opacity:.19;mix-blend-mode:screen;z-index:-1}
+#date .flora:nth-child(2){top:auto;bottom:0;transform:rotate(180deg)}
+#date svg{color:var(--champagne)}
+#date .rings{width:13cqw;margin-bottom:6cqw}
+#forever{font:500 4cqw/1.45 cinzel,serif;letter-spacing:.115em;color:inherit}
+#forever span{
+ display:block;font:normal 23cqw/1.35 pinyon,cursive;
+ letter-spacing:0;margin:1.4cqw 0 0;padding-right:3cqw;
+ color:#ffdf9e;background:linear-gradient(170deg,#bf843c 2%,#fff1be 35%,#e3ae5b 56%,#fff1c6 76%);
+ background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 2px 2px #40000a80)
+}
+#date .filigree{width:60cqw;margin:1cqw 0 7cqw}
+#count{display:grid;grid-template-columns:repeat(4,1fr);width:100%;font:500 4cqw/1.5 messiri;color:var(--champagne)}
+#count>div{position:relative}
+#count>div+div:before{
+ content:'';position:absolute;left:0;top:5%;bottom:5%;width:1px;
+ background:linear-gradient(transparent,#e5b25d,transparent)
+}
+#count b{display:block;font:500 10cqw/1.2 cinzel,serif;margin-bottom:1.6cqw;color:#fff7e5;font-variant-numeric:tabular-nums}
 .place p[lang]{font:500 8cqw/1.2 cinzel;letter-spacing:.12em;padding-left:.12em}
 .map,#play{background:var(--red);color:white;border:1px solid #cead70;padding:3cqw 7cqw;border-radius:40px}
 #play{position:fixed;bottom:16px;left:calc(50% - var(--w)/2 + 14px);width:44px;height:44px;padding:0;font:18px Georgia}
