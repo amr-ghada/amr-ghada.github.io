@@ -1,0 +1,118 @@
+@font-face{font-family:amiri;src:url(fonts/Amiri-Regular.ttf)}
+@font-face{font-family:ruqaa;src:url(fonts/ArefRuqaa-Regular.ttf)}
+@font-face{font-family:taj;src:url(fonts/Tajawal-Medium.ttf)}
+*{box-sizing:border-box}
+:root{--red:#80071a;--gold:#af833d;--paper:#fffcf7;--w:min(100vw,60svh);--u:calc(var(--w)/100)}
+body{margin:0;background:radial-gradient(ellipse at 48% 32%,#830e21,#49020e 70%,#270008) fixed;color:#211c1c;text-align:center;font:calc(4.3 * var(--u))/1.6 taj,sans-serif}
+body:after,.pocket>div:after,section:after{content:'';position:absolute;inset:0;background-image:var(--grain);opacity:.25;pointer-events:none}
+body:after{position:fixed;z-index:10;opacity:.12}
+button,a{cursor:pointer;color:inherit;font:inherit;background:none;border:none;text-decoration:none;padding:0}
+.closed{overflow:hidden}
+#cover,main{width:var(--w);margin:auto;box-shadow:0 12px 60px #16000180;overflow:hidden;background:var(--paper)}
+#cover{height:100svh;position:fixed;inset:0;z-index:5;container-type:inline-size;background:#58000d;perspective:1800px}
+.paper{position:absolute;inset:0;background:#fff url("wedding-portrait.jpg") center top / 100% auto no-repeat;transition:transform 1.2s .48s}
+.flora{width:100%;position:absolute;top:0;left:0;pointer-events:none}
+.copy{position:absolute;inset:16% 0 14%;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
+.orn{display:flex;justify-content:center;align-items:center;gap:2cqw;color:var(--gold);font:4cqw Georgia}
+.orn:before,.orn:after{content:'';width:16cqw;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+.orn:after{transform:scaleX(-1)}
+.verse{font:10.3cqw/1.35 amiri;color:var(--red);margin-top:2cqw}
+.story{font:6cqw/1.35 amiri}
+h1,h2{font:normal 13.5cqw/1.5 ruqaa;color:var(--red);margin:0}
+h1{display:flex;align-items:center;justify-content:center;gap:4cqw;margin:-2cqw 0 1.5cqw}
+svg{color:var(--gold);width:13cqw}
+h1 svg{margin-top:4cqw}
+.bless{font:5cqw amiri}
+.info{display:flex;width:92%;font-size:3.55cqw;line-height:1.42}
+.info>div{width:33.333%;position:relative}
+.info>div+div:before{content:'';position:absolute;right:0;top:22%;bottom:4%;width:1px;background:#ba99566b}
+.info svg{width:6.9cqw;display:block;margin:0 auto 2cqw;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+bdi{font: bold .88em Georgia}
+#cover[hidden]{display:none}
+.pocket{background:#58000d}.pocket,.lid{position:absolute;inset:0;transition:transform 1s .85s cubic-bezier(.6,0,.3,1)}
+.pocket>div,.flap{position:absolute;inset:0;overflow:hidden}
+.left,.right{background:linear-gradient(155deg,#56000e 25%,#940d21 50%,#440007 72%);clip-path:polygon(0 0,52% 54%,0 100%)}
+.right{transform:scaleX(-1)}
+.front{background:radial-gradient(ellipse at 48% 74%,#a21226,#700011 52%,#47000b);clip-path:polygon(50% 49%,100% 86%,100% 100%,0 100%,0 86%)}
+.front .flora{transform:rotate(180deg);bottom:0;top:auto}
+#cover .flora{opacity:.27;mix-blend-mode:screen}
+.lid{bottom:48%;transform-origin:top;filter:drop-shadow(0 10px 10px #260004a8);transition:transform 1.1s .24s ease-in-out}
+.flap{background:radial-gradient(ellipse at 46% 25%,#ac152a,#830419 65%,#5d000b);clip-path:polygon(0 0,100% 0,100% 44%,50% 100%,0 44%)}
+.flap svg{position:absolute;inset:0;width:100%;height:100%;stroke:#edc77c;stroke-width:.2;fill:none;opacity:.78}
+.pocket>div:after,.flap:after{content:'';position:absolute;inset:0;opacity:.32;background-image:var(--grain),repeating-linear-gradient(35deg,#0001 0 1px,transparent 1px 3px)}
+#seal{position:absolute;top:52%;left:50%;width:100%;transform:translate(-50%,-15cqw);color:#fff6df;font-size:4cqw;transition:.42s}
+#wax{width:30cqw;display:block;margin:0 auto 5cqw;filter:drop-shadow(0 5px 4px #290000bb);transition:.4s}
+#seal:hover canvas{transform:scale(1.055)}
+.open #seal{opacity:0;transform:translate(-50%,-15cqw) scale(1.22)}
+.open .lid{transform:rotateX(165deg)}
+.open .pocket{transform:translateY(105%)}
+#cover.open{background:transparent;pointer-events:none}
+main{container-type:inline-size}
+section{position:relative;min-height:85svh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6cqw;padding:10cqw 4cqw}
+.welcome{min-height:100svh;padding-top:31cqw}
+.welcome a{position:absolute;bottom:3%;font:9cqw Georgia;color:var(--gold)}
+p{margin:0}
+#date{min-height:60svh;background:radial-gradient(ellipse,#880719,#50000d);color:white}
+#date h2{color:inherit}
+#date svg{color:#e4c589}
+h2{font-size:11cqw}
+#count{display:flex;width:100%;justify-content:space-evenly}
+#count b{display:block;font:10cqw Georgia;margin-bottom:2cqw}
+.place p[lang]{font:8cqw Georgia;letter-spacing:.07em}
+.map,#play{background:var(--red);color:white;border:1px solid #cead70;padding:3cqw 7cqw;border-radius:40px}
+#play{position:fixed;bottom:16px;left:calc(50% - var(--w)/2 + 14px);width:44px;height:44px;padding:0;font:18px Georgia}
+#back{color:var(--red);text-decoration:underline}
+@media(max-aspect-ratio: 3/4){:root{--w:100vw}}
+@media(min-aspect-ratio: 3/5) and (max-aspect-ratio: 3/4){.copy{inset:10% 0 10%;transform:scale(.88)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+main{max-width:100%}
+body:after{opacity:.06}
+section:after{opacity:.15}
+.pocket>div:after{opacity:.32}
+#cover{cursor:pointer}
+.inscription{position:absolute;z-index:1;inset:50% 0 auto;transform:translateY(-50%);font: min(4.35cqw,2.48svh)/1.7 amiri,serif;color:#fff7e5;text-shadow:0 1px 3px #4a000b80}
+.inscription p:first-child,.inscription p:last-child{color:#ffdf9d}
+.inscription p:first-child{font-size:1.1em;margin-bottom:.22em}
+.inscription p:last-child{font-size:.9em;margin-top:.25em}
+
+.glitter{
+ position:absolute;inset:0;pointer-events:none;overflow:hidden;
+ transition:opacity .45s;
+ mask-image:radial-gradient(ellipse 37% 19% at 50% 26%,transparent 58%,black),
+            radial-gradient(ellipse 33% 18% at 50% 56%,transparent 54%,black);
+ mask-composite:intersect;
+}
+.open .glitter{opacity:0}
+.glitter i{
+ position:absolute;top:-2%;width:var(--size);height:var(--size);
+ animation:fall var(--fall) linear var(--offset) infinite;
+}
+.glitter i:before,.glitter i:nth-child(4n):after{
+ content:'';position:absolute;inset:0;border-radius:50%;
+ background:#fff4c2;box-shadow:0 0 .65cqw .16cqw #ffbf55;
+ animation:shimmer var(--pulse) ease-in-out var(--offset) infinite;
+}
+.glitter i:nth-child(4n):after{
+ inset:-230%;background:radial-gradient(#fffce7 8%,#ffd082 50%,transparent 72%);
+ clip-path:polygon(50% 0,56% 43%,100% 50%,56% 57%,50% 100%,44% 57%,0 50%,44% 43%);
+ animation-name:glint;
+}
+@keyframes fall{
+ 0%{transform:translate3d(0,0,0)}
+ 25%{transform:translate3d(var(--drift),26svh,0)}
+ 50%{transform:translate3d(0,52svh,0)}
+ 75%{transform:translate3d(calc(-1 * var(--drift)),78svh,0)}
+ 100%{transform:translate3d(0,104svh,0)}
+}
+@keyframes shimmer{
+ 0%,100%{opacity:.13;transform:scale(.55)}
+ 42%{opacity:.65}
+ 53%{opacity:1;transform:scale(1.12)}
+ 75%{opacity:.36}
+}
+@keyframes glint{
+ 0%,33%,76%,100%{opacity:0;transform:scale(.25) rotate(-15deg)}
+ 53%{opacity:1;transform:scale(1.15) rotate(8deg)}
+}
+@media(prefers-reduced-motion:reduce){.glitter{display:none}}
+.welcome:after{content:none}
