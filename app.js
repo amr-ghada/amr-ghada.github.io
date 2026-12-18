@@ -58,3 +58,4 @@ for(let i=0;i<85;i++){
  glitter.append(fleck)
 }
 cover.append(glitter)
+main.insertBefore(glitter.cloneNode(true),play)

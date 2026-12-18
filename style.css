@@ -1,3 +1,5 @@
+@font-face{font-family:cinzel;src:url(fonts/Cinzel.ttf);font-weight:400 900;font-display:swap}
+@font-face{font-family:messiri;src:url(fonts/ElMessiri.ttf);font-weight:400 700;font-display:swap}
 @font-face{font-family:amiri;src:url(fonts/Amiri-Regular.ttf)}
 @font-face{font-family:ruqaa;src:url(fonts/ArefRuqaa-Regular.ttf)}
 @font-face{font-family:taj;src:url(fonts/Tajawal-Medium.ttf)}
@@ -16,18 +18,19 @@ button,a{cursor:pointer;color:inherit;font:inherit;background:none;border:none;t
 .orn{display:flex;justify-content:center;align-items:center;gap:2cqw;color:var(--gold);font:4cqw Georgia}
 .orn:before,.orn:after{content:'';width:16cqw;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
 .orn:after{transform:scaleX(-1)}
-.verse{font:10.3cqw/1.35 amiri;color:var(--red);margin-top:2cqw}
-.story{font:6cqw/1.35 amiri}
-h1,h2{font:normal 13.5cqw/1.5 ruqaa;color:var(--red);margin:0}
-h1{display:flex;align-items:center;justify-content:center;gap:4cqw;margin:-2cqw 0 1.5cqw}
+.verse{font:9.1cqw/1.65 ruqaa;word-spacing:.22em;color:var(--red);margin-top:2cqw}
+.story{width:64cqw;height:auto;margin:1cqw 0}
+h1,h2{font:normal 16cqw/1.35 amiri;color:var(--red);margin:0}
+h1{display:flex;align-items:center;justify-content:center;gap:2cqw;margin:2cqw 0 0}
 svg{color:var(--gold);width:13cqw}
-h1 svg{margin-top:4cqw}
-.bless{font:5cqw amiri}
-.info{display:flex;width:92%;font-size:3.55cqw;line-height:1.42}
+h1 svg{width:11cqw}
+h1 .signature{width:36cqw;color:inherit;fill:currentColor;transform:rotate(-3deg)}
+.bless{font:600 4.6cqw/1.7 messiri,serif}
+.info{display:flex;width:92%;font:500 3.75cqw/1.75 cinzel,messiri,serif}
 .info>div{width:33.333%;position:relative}
 .info>div+div:before{content:'';position:absolute;right:0;top:22%;bottom:4%;width:1px;background:#ba99566b}
 .info svg{width:6.9cqw;display:block;margin:0 auto 2cqw;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
-bdi{font: bold .88em Georgia}
+bdi{font:600 .80em cinzel;letter-spacing:.025em}
 #cover[hidden]{display:none}
 .pocket{background:#58000d}.pocket,.lid{position:absolute;inset:0;transition:transform 1s .85s cubic-bezier(.6,0,.3,1)}
 .pocket>div,.flap{position:absolute;inset:0;overflow:hidden}
@@ -47,7 +50,8 @@ bdi{font: bold .88em Georgia}
 .open .lid{transform:rotateX(165deg)}
 .open .pocket{transform:translateY(105%)}
 #cover.open{background:transparent;pointer-events:none}
-main{container-type:inline-size}
+main{container-type:inline-size;font:600 4.6cqw/1.8 messiri,serif}
+main section{font-size:5cqw}
 section{position:relative;min-height:85svh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6cqw;padding:10cqw 4cqw}
 .welcome{min-height:100svh;padding-top:31cqw}
 .welcome a{position:absolute;bottom:3%;font:9cqw Georgia;color:var(--gold)}
@@ -55,12 +59,13 @@ p{margin:0}
 #date{min-height:60svh;background:radial-gradient(ellipse,#880719,#50000d);color:white}
 #date h2{color:inherit}
 #date svg{color:#e4c589}
-h2{font-size:11cqw}
+h2{font:700 8cqw/1.6 messiri,serif}
 #count{display:flex;width:100%;justify-content:space-evenly}
-#count b{display:block;font:10cqw Georgia;margin-bottom:2cqw}
-.place p[lang]{font:8cqw Georgia;letter-spacing:.07em}
+#count b{display:block;font:500 9.7cqw/1.25 cinzel;margin-bottom:2cqw}
+.place p[lang]{font:500 8cqw/1.2 cinzel;letter-spacing:.12em;padding-left:.12em}
 .map,#play{background:var(--red);color:white;border:1px solid #cead70;padding:3cqw 7cqw;border-radius:40px}
 #play{position:fixed;bottom:16px;left:calc(50% - var(--w)/2 + 14px);width:44px;height:44px;padding:0;font:18px Georgia}
+.map,#back{font-size:4.35cqw}
 #back{color:var(--red);text-decoration:underline}
 @media(max-aspect-ratio: 3/4){:root{--w:100vw}}
 @media(min-aspect-ratio: 3/5) and (max-aspect-ratio: 3/4){.copy{inset:10% 0 10%;transform:scale(.88)}}
@@ -83,6 +88,19 @@ section:after{opacity:.15}
  mask-composite:intersect;
 }
 .open .glitter{opacity:0}
+main>.glitter{
+ position:fixed;width:var(--w);max-width:100%;margin-inline:auto;
+ mask-image:linear-gradient(90deg,#000 4%,#0005 26%,#0003 50%,#0005 74%,#000 96%);
+ mask-composite:add;
+}
+main[inert]>.glitter{opacity:0}
+main>.glitter i:before{
+ background:#d9a54e;
+ box-shadow:0 0 .65cqw .18cqw #ffc95d9c;
+}
+main>.glitter i:nth-child(4n):after{
+ background:radial-gradient(#fffbe1 4%,#cb8e2c 30%,#edbb62 56%,transparent 73%);
+}
 .glitter i{
  position:absolute;top:-2%;width:var(--size);height:var(--size);
  animation:fall var(--fall) linear var(--offset) infinite;
