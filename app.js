@@ -37,41 +37,50 @@ function syncMusic(){
 }
 for(const event of ['playing','pause','error'])song.addEventListener(event,syncMusic)
 function startMusic(){
- song.play().catch(syncMusic)
+ try {
+  if(song.error)song.load()
+  const attempt=song.play()
+  if(attempt)attempt.catch(syncMusic)
+ } catch { syncMusic() }
 }
 music.onclick=()=>song.paused?startMusic():song.pause()
 for(const event of ['pointerdown','wheel','keydown'])addEventListener(event,e=>{
  if(frame&&!play.contains(e.target)&&!music.contains(e.target))toggle(false)
 },{passive:true})
 cover.onclick=()=>{
+ if(cover.classList.contains("open"))return
  startMusic()
  cover.inert=true;cover.classList.add('open')
  setTimeout(()=>{
- cover.hidden=true;main.inert=false;document.body.classList.remove('closed')
+ cover.hidden=true;main.removeAttribute("inert");scrollTo(0,0);document.body.classList.remove('closed')
  toggle(!reduced.matches)
  },reduced.matches?0:1850)
 }
 select('#back').onclick=()=>{
  song.pause();song.currentTime=0
- toggle(false);scrollTo(0,0);main.inert=true
+ toggle(false);scrollTo(0,0);main.setAttribute("inert","")
  document.body.classList.add('closed')
  cover.classList.remove('open');cover.inert=false;cover.hidden=false
  select('#seal').focus({preventScroll:true})
 }
-history.scrollRestoration='manual'
+if('scrollRestoration' in history)history.scrollRestoration='manual'
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){song.pause();toggle(false)}
+})
 
 // Start at staggered points in the fall so the envelope is already sparkling.
 const glitter=document.createElement('div')
 glitter.className='glitter'
 glitter.setAttribute('aria-hidden','true')
-for(let i=0;i<85;i++){
+const fleckCount=reduced.matches?0:(navigator.hardwareConcurrency<=4?48:85)
+for(let i=0;i<fleckCount;i++){
  const fleck=document.createElement('i')
  const depth=Math.random()
  const duration=10+(1-depth)*14
  fleck.style.cssText=`
   left:${Math.random()*100}%;
-  --size:${.22+depth*.45}cqw;
-  --drift:${Math.random()*10-5}cqw;
+  --size:calc(${.22+depth*.45} * var(--u));
+  --drift:calc(${Math.random()*10-5} * var(--u));
   --fall:${duration}s;
   --pulse:${2+Math.random()*3.5}s;
   --offset:-${duration*Math.random()}s;
