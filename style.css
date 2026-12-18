@@ -18,7 +18,7 @@ button,a{cursor:pointer;color:inherit;font:inherit;background:none;border:none;t
 .orn{display:flex;justify-content:center;align-items:center;gap:2cqw;color:var(--gold);font:4cqw Georgia}
 .orn:before,.orn:after{content:'';width:16cqw;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
 .orn:after{transform:scaleX(-1)}
-.verse{font:9.1cqw/1.65 ruqaa;word-spacing:.22em;color:var(--red);margin-top:2cqw}
+.verse{font:9.1cqw/1.65 ruqaa;display:flex;gap:.55em;color:var(--red);margin-top:2cqw}
 .story{width:64cqw;height:auto;margin:1cqw 0}
 h1,h2{font:normal 16cqw/1.35 amiri;color:var(--red);margin:0}
 h1{display:flex;align-items:center;justify-content:center;gap:2cqw;margin:2cqw 0 0}
@@ -134,3 +134,5 @@ main>.glitter i:nth-child(4n):after{
 }
 @media(prefers-reduced-motion:reduce){.glitter{display:none}}
 .welcome:after{content:none}
+.verse-first{position:relative}
+.verse .marks{position:absolute;width:.77em;left:.015em;top:-.055em;color:inherit}
