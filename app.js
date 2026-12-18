@@ -1,7 +1,7 @@
 const select=s=>document.querySelector(s)
 const cover=select('#cover'),main=select('main'),play=select('#play')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const weddingTime=Date.parse('2027-01-10T19:00:00+02:00')
+const weddingTime=Date.parse('2027-01-10T20:00:00+02:00')
 const fields=document.querySelectorAll('#count b')
 function countdown(){
  const t=Math.max(0,Math.floor((weddingTime-Date.now())/1000))

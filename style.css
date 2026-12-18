@@ -195,3 +195,4 @@ main>.glitter i:nth-child(4n):after{
 .welcome:after{content:none}
 .verse-first{position:relative}
 .verse .marks{position:absolute;width:.77em;left:.015em;top:-.055em;color:inherit}
+.info .club{font-size:.84em;white-space:nowrap;line-height:inherit}
