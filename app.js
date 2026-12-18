@@ -29,8 +29,22 @@ function toggle(on){
  }
 }
 play.onclick=()=>toggle(!frame)
-for(const event of ['pointerdown','wheel','keydown'])addEventListener(event,e=>{if(frame&&e.target!==play)toggle(false)},{passive:true})
+const song=select('#song'),music=select('#music')
+function syncMusic(){
+ const active=!song.paused && !song.error
+ music.classList.toggle('playing',active)
+ music.setAttribute('aria-label',active?'إيقاف الموسيقى':'تشغيل الموسيقى')
+}
+for(const event of ['playing','pause','error'])song.addEventListener(event,syncMusic)
+function startMusic(){
+ song.play().catch(syncMusic)
+}
+music.onclick=()=>song.paused?startMusic():song.pause()
+for(const event of ['pointerdown','wheel','keydown'])addEventListener(event,e=>{
+ if(frame&&!play.contains(e.target)&&!music.contains(e.target))toggle(false)
+},{passive:true})
 cover.onclick=()=>{
+ startMusic()
  cover.inert=true;cover.classList.add('open')
  setTimeout(()=>{
  cover.hidden=true;main.inert=false;document.body.classList.remove('closed')
@@ -38,6 +52,7 @@ cover.onclick=()=>{
  },reduced.matches?0:1850)
 }
 select('#back').onclick=()=>{
+ song.pause();song.currentTime=0
  toggle(false);scrollTo(0,0);main.inert=true
  document.body.classList.add('closed')
  cover.classList.remove('open');cover.inert=false;cover.hidden=false

@@ -89,7 +89,7 @@ h2{font:700 8cqw/1.6 messiri,serif}
 }
 #count b{display:block;font:500 10cqw/1.2 cinzel,serif;margin-bottom:1.6cqw;color:#fff7e5;font-variant-numeric:tabular-nums}
 .place{
- min-height:max(68svh,133cqw);gap:0;padding:18cqw 8cqw 21cqw;
+ min-height:100svh;gap:0;padding:14cqw 8cqw 12cqw;
  isolation:isolate;overflow:hidden;background:radial-gradient(ellipse,#fff 30%,#fcf6ec 85%,#f3e5cc)
 }
 .place:before{border-color:#af833d94;outline-color:#af833d54}
@@ -110,12 +110,20 @@ h2{font:700 8cqw/1.6 messiri,serif}
 }
 .map svg{width:5cqw;color:#ffe2a0}
 .map:hover{transform:translateY(-2px)}
-.finale{padding:0;min-height:0;gap:0;background:#dad8d5}
-.finale:after{content:none}
-.finale img{display:block;width:100%;height:auto}
-.finale #back{position:absolute;bottom:3%;min-height:44px;padding-inline:4cqw;text-underline-offset:.35em}
-.map,#play{background:var(--red);color:white;border:1px solid #cead70;padding:3cqw 7cqw;border-radius:40px}
-#play{position:fixed;bottom:16px;left:calc(50% - var(--w)/2 + 14px);width:44px;height:44px;padding:0;font:18px Georgia}
+.portrait{padding:0;min-height:0;gap:0;background:#dad8d5}
+.portrait:after{content:none}
+.portrait img{display:block;width:100%;height:auto}
+.signoff{margin-top:8cqw;color:#472023;font:500 4cqw/1.65 cinzel,serif;letter-spacing:.065em}
+.signoff .orn{margin:0 0 3cqw}
+.signoff svg{width:9cqw}
+.signoff span{display:block;font:normal 10.5cqw/1.5 pinyon,cursive;color:var(--red);letter-spacing:0;margin-bottom:1.5cqw}
+.place #back{margin-top:5cqw;min-height:44px;padding-inline:4cqw;text-underline-offset:.35em;font-size:3.65cqw;color:#684b35}
+.map,#play,#music{background:var(--red);color:white;border:1px solid #cead70;padding:3cqw 7cqw;border-radius:40px}
+#play,#music{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));width:44px;height:44px;padding:0;font:18px Georgia}
+#play{left:calc(50% - var(--w)/2 + 14px)}
+#music{right:calc(50% - var(--w)/2 + 14px);display:grid;place-items:center}
+#music svg{width:22px;color:#fff2d6}
+#music:not(.playing) .waves,#music.playing .silent{display:none}
 .map,#back{font-size:4.35cqw}
 #back{color:var(--red);text-decoration:underline}
 @media(max-aspect-ratio: 3/4){:root{--w:100vw}}
