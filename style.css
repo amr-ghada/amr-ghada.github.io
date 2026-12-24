@@ -111,9 +111,6 @@ h2{font:700 calc(8 * var(--u))/1.6 messiri,serif}
 }
 .map svg{width:calc(5 * var(--u));color:#ffe2a0}
 .map:hover{transform:translateY(-2px)}
-.portrait{padding:0;min-height:0;gap:0;background:#dad8d5}
-.portrait:after{content:none}
-.portrait img{display:block;width:100%;height:auto}
 .signoff{margin-top:calc(8 * var(--u));color:#472023;font:500 calc(4 * var(--u))/1.65 cinzel,serif;letter-spacing:.065em}
 .signoff .orn{margin:0 0 calc(3 * var(--u))}
 .signoff svg{width:calc(9 * var(--u))}
